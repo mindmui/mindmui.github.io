@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Patagonia trip summary</title>
+<meta name="claude:search" content="Compact mobile trip guide for a 21-day Chile and Argentina Patagonia itinerary from 17 Dec 2026 to 6 Jan 2027. Tap a day card for key info, weather, layers to wear, daypack and short tips. Includes a watch-list of key times and a place filter. Similar to a travel itinerary or packing planner.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#faf8f6; --surface:#ffffff; --ink:#1d2430; --muted:#6a7282; --line:#e8e3dd;
+  --accent:#ee4d2d; --accent-soft:#fdece7; --alt:#1f4b5c; --alt-soft:#e4eef2;
+  --easy:#2f9e62; --mod:#d99a1a; --hard:#d6372c; --none:#b9bfc9;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171c; --surface:#1d2128; --ink:#eceff4; --muted:#9aa3b2; --line:#2c323c;
+    --accent:#ff6a4d; --accent-soft:#3a211b; --alt:#7fc1d6; --alt-soft:#1b2d35;
+    --easy:#4cc283; --mod:#e8b341; --hard:#ff6b5e; --none:#566070; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14171c; --surface:#1d2128; --ink:#eceff4; --muted:#9aa3b2; --line:#2c323c;
+  --accent:#ff6a4d; --accent-soft:#3a211b; --alt:#7fc1d6; --alt-soft:#1b2d35;
+  --easy:#4cc283; --mod:#e8b341; --hard:#ff6b5e; --none:#566070; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:20}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--surface);border-bottom:1px solid var(--line);padding:6px 14px 5px}
+h1{font-size:14px;margin:0;font-weight:700;letter-spacing:-.01em}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tools button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font-size:12px;padding:4px 9px}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:5px -14px 0;padding:0 14px 1px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;font-size:12px;padding:3px 10px;white-space:nowrap}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+main{padding:12px 12px 40px;max-width:640px;margin:0 auto}
+.watch{background:var(--accent-soft);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;margin-bottom:14px}
+.watch summary{padding:9px 12px;font-weight:650;font-size:14px;cursor:pointer;list-style:none}
+.watch summary::-webkit-details-marker{display:none}
+.watch ul{margin:0;padding:0 12px 9px 30px;font-size:13.5px}
+.watch li{margin:3px 0}
+.place{margin:16px 2px 6px;font-size:13px;font-weight:700;color:var(--alt);display:flex;align-items:center;gap:8px}
+.place::after{content:"";flex:1;height:1px;background:var(--line)}
+.place span{font-weight:500;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.card.next{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.card summary{display:flex;gap:11px;padding:10px 12px;cursor:pointer;list-style:none;align-items:flex-start}
+.card summary::-webkit-details-marker{display:none}
+.date{flex:none;width:44px;text-align:center;line-height:1.15}
+.date .dn{font-size:11px;font-weight:700;color:var(--accent)}
+.date .dd{font-size:20px;font-weight:750}
+.date .dm{font-size:11px;color:var(--muted)}
+.main{flex:1;min-width:0}
+.title{font-weight:620;font-size:15px;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:3px;font-size:12.5px;color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.tag{font-size:11px;font-weight:700;color:#fff;background:var(--accent);border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.chev{flex:none;color:var(--muted);transition:transform .15s;margin-top:6px;font-size:12px}
+details[open]>summary .chev{transform:rotate(90deg)}
+.body{border-top:1px dashed var(--line);padding:10px 12px 12px;font-size:13.5px}
+.key{margin:0 0 9px;padding-left:17px}
+.key li{margin:2px 0}
+.key li.alert{color:var(--hard);font-weight:600}
+.key a{color:var(--alt);font-weight:600}
+.go{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:8px;padding:7px 10px;margin:0 0 10px;font-weight:600}
+.go div{margin:2px 0}
+.go .t{color:var(--accent);font-weight:800;white-space:nowrap}
+.line a{color:var(--alt);font-weight:600}
+.trail{border:1px solid var(--line);border-left:4px solid var(--alt);border-radius:8px;padding:7px 10px;margin:2px 0 9px}
+.trail .th{font-size:12px;font-weight:700;color:var(--alt)}
+.trail .tr{font-weight:650;margin-top:1px}
+.trail .ts{color:var(--muted);font-size:12.5px;margin:1px 0 3px}
+.trail ul{margin:3px 0;padding-left:17px}
+.trail li{margin:2px 0}
+.trail .tc{margin-top:4px}
+.plan{background:var(--alt-soft);border-left-color:var(--alt)}
+.plan p{margin:0;padding:0 12px 6px;font-size:13.5px}
+.plan ul{padding-bottom:4px}
+.line{display:flex;gap:8px;margin:0 0 5px}
+.line .k{flex:none;width:68px;font-size:12px;font-weight:700;color:var(--alt)}
+.line.wx .k{color:var(--accent)}
+.line div{flex:1;min-width:0}
+.tips{margin:7px 0 0;padding:6px 10px 6px 26px;background:var(--alt-soft);border-radius:8px}
+.tips li{margin:2px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <h1>🇨🇱🇦🇷 Patagonia · 17 Dec – 6 Jan</h1>
+    <div class="tools"><button id="toggleAll" type="button">Expand all</button></div>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+<main>
+  <details class="watch" open>
+    <summary>⏰ Key times</summary>
+    <ul>
+      <li><b>20 Dec</b> · Flight 10:15 · car pick-up 14:00</li>
+      <li><b>22 Dec</b> · Towers: at trailhead before 08:00</li>
+      <li><b>24 Dec</b> · Boat 08:00 · <b>last boat back 18:40</b></li>
+      <li><b>25 Dec</b> · Grey Glacier boat 15:00</li>
+      <li><b>26 Dec</b> · Car drop-off by 19:00 · book Uber</li>
+      <li><b>27 Dec</b> · Buses 07:00 and 15:00</li>
+      <li><b>30 Dec</b> · Confirm or cancel Perito Moreno (deadline 31 Dec)</li>
+      <li><b>6 Jan</b> · At EZE by 21:00 · BKK 15:05, 8 Jan</li>
+    </ul>
+  </details>
+  <details class="watch plan">
+    <summary>🔀 Weather swaps for the 2 hard hikes</summary>
+    <p>Check the forecast each evening. Do the hard hike on the clearest morning and fill the other days with the easy ones.</p>
+    <ul>
+      <li><b>Towers (planned 22 Dec).</b> Backups in order:
+        <br>1 · <b>23 Dec</b>: swap with Salto Grande (easy day). Last free swap before the 24 Dec boat.
+        <br>2 · <b>25 Dec</b>: replaces the Grey Glacier boat (check its cancellation terms first).
+        <br>3 · <b>26 Dec</b>: buffer. Car must be back by 19:00, so be off the trail by ~15:30.
+        <br>From Puerto Natales (25–26 Dec) it is a ~2h drive: leave ~05:30 to be on the trail before 08:00.</li>
+      <li><b>Fitz Roy (planned 30 Dec).</b> Any of these days works:
+        <br><b>28 Dec</b> (swap with Capri) · <b>29 Dec</b> (swap with Torre) · <b>30 Dec</b> · <b>31 Dec</b> and <b>1 Jan</b> (buffers).
+        <br>Take the first clear day, so 31 Dec and 1 Jan stay free as retries. Do not plan it for 2 Jan (bus 11:30).</li>
+      <li><b>Fixed, cannot move:</b> 24 Dec catamaran · 26 Dec car return 19:00 · 27 Dec buses · 2 Jan bus 11:30.</li>
+    </ul>
+  </details>
+  <div id="days"></div>
+  <footer>Source: Summary + Mind tabs · Patagonia Trip Planner</footer>
+</main>
+
+<script>
+/* notes starting with "!" are alerts. */
+var D = [
+{n:1,date:"2026-12-17",dow:"Thu",loc:"Transit",t:"Depart Bangkok",diff:0,
+ tr:"✈️ TK65 + TK215",
+ notes:[],
+ wx:"BKK 31° · IST 8–12° · cabin 20° · SCL 28°",
+ wear:["Compression socks","Slip-on shoes"],
+ pack:["Fleece","Neck pillow, eye mask, earplugs","Passport, boarding passes, SAG form, meds","Power bank, adapter"],
+ tips:["!Check airport shuttle (WhatsApp)","!SAG: declare or finish fruit, nuts, meat, dairy","eSIM + offline maps. Set watch to Chile time"]},
+{n:2,date:"2026-12-18",dow:"Fri",loc:"Santiago",t:"Arrive 10:00 · rest day",diff:0,
+ tr:"Hotel shuttle 11:15 (3rd floor, exit 3)",hotel:"Wyndham Santiago Aeropuerto",
+ notes:["Buy BIP card if you want. Contact driver for pickup","Ask for 20 Dec shuttle: 3 people, early AM"],
+ wx:"29–31° / 12–14°. Hot, strong UV",
+ wear:["Light jacket","Sun hat, sunglasses"],
+ pack:["SPF 50, 1L bottle","Microfleece (evening ~14°)","CLP cash, power bank"],
+ tips:["!Find hotel shuttle","Short daylight walk. Bed ~22:00","Avoid airport taxi offers"]},
+{n:3,date:"2026-12-19",dow:"Sat",loc:"Santiago",t:"Valparaíso day tour · 7:30 AM",diff:0,
+ tr:"GetYourGuide tour (~10h)",hotel:"Wyndham Santiago Aeropuerto",
+ notes:["Valparaíso, Viña del Mar, Casablanca wine","!Pending additional bed: confirm with hotel"],
+ wx:"Valparaíso 20–24°, fog, breeze · Santiago 29–31°",
+ wear:["Light jacket","Grippy walking shoes (cobbled hills)","Sun hat, sunglasses"],
+ pack:["Fleece, SPF 50, bottle","Small cash, power bank"],
+ tips:["Be back before Meji and Mill (flight lands ~20:41)","Watch phones in crowds"]},
+{n:4,date:"2026-12-20",dow:"Sun",loc:"Puerto Natales",t:"Fly to Puerto Natales · pick up car",diff:0,
+ tr:"✈️ LA 253 · 10:15 → 13:32 · 23 kg",hotel:"Puerto Natales Bungalow",link:"https://www.booking.com/Share-RNA7Lv9",
+ notes:["Car: Tucson 4x4, auto. Drop-off 26 Dec 19:00","Buy groceries + water for 6 days"],
+ wx:"13–17° / 4–7°. Windy, showers",
+ wear:["Fleece","Windshell"],
+ pack:["Beanie, buff, gloves, sunglasses","Licence + IDP, car voucher, offline maps"],
+ tips:["Photo/video the car; check spare + insurance","Fill tank in PN: park fuel is limited","Get CLP: ATMs are scarce in the park"]},
+{n:5,date:"2026-12-21",dow:"Mon",loc:"Torres del Paine",t:"Drive to Río Serrano · light walk",diff:1,stats:"6.4km · 1.5–2h",
+ tr:"🚗 80–86 km north, 1.5–2h",hotel:"Río Serrano Airbnb (Refugio Vista al Paine)",link:"https://www.airbnb.co.uk/rooms/1763305859505331428?unique_share_id=bc923661-d2c2-4f2c-b17b-97cde69beb7a&viralityEntryPoint=1&s=76",
+ notes:["Park pass confirmed: MMRVIVPW8K18"],
+ wx:"12–16°. Gusty, fast changes",
+ wear:["Fleece, buff","Broken-in boots"],
+ pack:["Windshell","Beanie, windproof gloves, sunglasses, SPF 50"],
+ tips:["Fill tank before driving in","Gear check: shell, rain pants, poles, headlamp, blister kit","Early start tomorrow"]},
+{n:6,date:"2026-12-22",dow:"Tue",loc:"Torres del Paine",t:"Mirador Base Las Torres",diff:3,stats:"18–22km · 8–10h",
+ tr:"🚗 ~2h each way",hotel:"Río Serrano Airbnb",
+ notes:["!Start before 08:00 (ranger cut-off)"],
+ wx:"Valley 8–14° · top 2–8° · gusts 60–100 km/h",
+ wear:["Ankle-support boots + merino socks","Poles, buff, cap, sunglasses"],
+ pack:["Wind shell + rain pants","Down jacket (on at the lake)","2L water, lunch, snacks, electrolytes","Headlamp, blister kit, first-aid"],
+ tips:[]},
+{n:7,date:"2026-12-23",dow:"Wed",loc:"Torres del Paine",t:"Salto Grande + Mirador Cuernos",diff:1,stats:"6km · 2h",
+ tr:"🚗 ~2h each way",hotel:"Río Serrano Airbnb",
+ notes:["Tonight: pack, move hotel, early catamaran tomorrow"],
+ wx:"10–15°. Gale-force gusts",
+ wear:["Fleece or Yan Shell","Boots or trail shoes, buff over ears"],
+ pack:["Shell, snug beanie, gloves","1–1.5L water, phone tether"],
+ tips:["Check forecast + catamaran status","Prep lunch and clothes tonight"]},
+{n:8,date:"2026-12-24",dow:"Thu",loc:"Torres del Paine",t:"Catamaran + Valle del Francés",diff:2,stats:"17km · 7–8h",
+ tr:"⛴️ Pudeto → Paine Grande 08:00 · back 18:40",hotel:"Puerto Natales Airbnb (Galvarino 931)",link:"https://www.airbnb.co.uk/rooms/1020286598909699757?unique_share_id=09f19a39-0b6f-43ba-b92f-43c374cfbfba&viralityEntryPoint=1&s=76",
+ notes:["!Last boat 18:40. Missing it means a long wait","Out: 08:00 · 10:30 · 16:15 · 18:00. Back: 08:40 · 11:20 · 17:00 · 18:40"],
+ wx:"8–14°. Windy crossing, squalls",
+ wear:["Fleece","Boots + merino socks, poles, buff"],
+ pack:["Shell + rain pants","Down jacket (cold deck, mirador)","2L water, lunch, headlamp, dry bag","Boat ticket (offline)"],
+ tips:["Christmas Eve: buy dinner early"]},
+{n:9,date:"2026-12-25",dow:"Fri",loc:"Torres del Paine",t:"🎄 Grey Glacier boat",diff:1,stats:"boat 3h",
+ tr:"⛴️ Boat 15:00 · ~2h drive",hotel:"Puerto Natales Airbnb (Galvarino 931)",
+ notes:["Soft retry slot for the Towers","No boat? Mirador Grey hike instead (see trail)"],
+ wx:"5–11°. Biting wind, spray",
+ wear:["Fleece + down + shell (3 layers)","Beanie, thermal gloves, buff, boots"],
+ pack:["Polarized sunglasses, SPF 50","Camera strap, dry bag, power bank","Motion-sickness tablets, snacks"],
+ tips:["Arrive 45–60 min early","Late return: pack dinner (Christmas)","Secure hats and phones on deck"]},
+{n:10,date:"2026-12-26",dow:"Sat",loc:"Torres del Paine",t:"🛡️ Buffer · return car",diff:0,
+ tr:"🚗 Drop-off 19:00 · PNT airport",hotel:"Puerto Natales Airbnb (Galvarino 931)",
+ notes:["!Book Uber from airport to town","Weather retry, or Balmaceda & Serrano glacier boat"],
+ wx:"10–16°. Windy, showers",
+ wear:["Microfleece","Boots or closed shoes"],
+ pack:["Shell, beanie, gloves","Motion-sickness meds (boat)","Snacks + water for bus day"],
+ tips:["Decide by 07:00 from the forecast","Refuel; photos at drop-off","Laundry, repack, passports ready for 7am bus"]},
+{n:11,date:"2026-12-27",dow:"Sun",loc:"El Chaltén",t:"Travel day: PNT → Calafate → Chaltén",diff:0,
+ tr:"🚌 07:00 PN → Calafate · 15:00 → Chaltén (~9h)",hotel:"El Chaltén Airbnb (Saint Exupéry 64)",link:"https://www.airbnb.co.uk/rooms/1681165295992881758?source_impression_id=p3_1791034441_P3LOhUEsjQoFMsn_",
+ notes:["Explore town, buy groceries"],
+ wx:"Calafate 17–21° · Chaltén 14–17° · buses 18–20°",
+ wear:["Fleece (cold buses)","Slip-ons or boots"],
+ pack:["Shell + down","Passports, PDI slip, bus vouchers (offline)","Neck pillow, snacks (finish fruit)"],
+ tips:["No fresh fruit, meat, dairy or honey across the border","Get ARS cash","Eat at the terminal for the 15:00 connection"]},
+{n:12,date:"2026-12-28",dow:"Mon",loc:"El Chaltén",t:"Laguna Capri",diff:1,stats:"8km · 3–4h",
+ tr:"🚶 On foot",hotel:"El Chaltén Airbnb (Saint Exupéry 64)",
+ notes:["Flexipass 7-day: keep the confirmation / QR"],
+ wx:"14–18° / 3–7°. Breezy",
+ wear:["Fleece (shed early)","Boots or trail runners, sun hat, buff"],
+ pack:["Shell + down","Gloves, beanie","1.5–2L water, lunch, SPF 50"],
+ tips:["Buy the week’s groceries early"]},
+{n:13,date:"2026-12-29",dow:"Tue",loc:"El Chaltén",t:"Laguna Torre · move hotel",diff:2,stats:"18km · 6h",
+ tr:"🚶 On foot",hotel:"Saint Exupéry 64 → Comandante Arrúa 352",
+ notes:["Swap with 30 Dec by forecast"],
+ wx:"12–17° · lake shore 6–10°, icy wind",
+ wear:["Fleece","Boots + merino socks, poles, buff"],
+ pack:["Shell + down","Beanie, gloves, spare socks","2L water, lunch, blister kit"],
+ tips:[]},
+{n:14,date:"2026-12-30",dow:"Wed",loc:"El Chaltén",t:"Laguna de los Tres · Fitz Roy",diff:3,stats:"21km · 8–9h",
+ tr:"🚶 On foot",hotel:"El Chaltén Airbnb (Comandante Arrúa 352)",link:"https://www.airbnb.co.uk/rooms/1352942690543628475?source_impression_id=p3_1791034581_P3sgFj-FDwE_2-r8",
+ notes:["!Confirm or cancel Perito Moreno by 31 Dec (deadline)"],
+ wx:"Valley 12–17° · top 2–8°, severe wind",
+ wear:["Fleece","High-traction boots + merino socks","Poles, buff"],
+ pack:["Shell + rain pants","Down (on at viewpoint)","Beanie, insulated gloves, spare socks","2–2.5L water, big lunch, electrolytes","Headlamp, blister kit, first-aid"],
+ tips:[]},
+{n:15,date:"2026-12-31",dow:"Thu",loc:"El Chaltén",t:"🛡️ Buffer · New Year’s Eve",diff:0,
+ tr:"Bike options",hotel:"El Chaltén Airbnb (Comandante Arrúa 352)",
+ notes:["Fitz Roy retry #1, or rest","!Book NYE dinner: tables sell out"],
+ wx:"12–17°. Evening 7–10°",
+ wear:["Retry: same as 30 Dec","Town: microfleece, walking shoes"],
+ pack:["Hiking: 30 Dec pack","NYE: down, headlamp, earplugs, cash"],
+ tips:["Buy groceries today: shops limited 1 Jan"]},
+{n:16,date:"2027-01-01",dow:"Fri",loc:"El Chaltén",t:"🛡️ Buffer · Happy New Year",diff:0,
+ hotel:"El Chaltén Airbnb (Comandante Arrúa 352)",
+ notes:["Retry #2, or Loma del Pliegue Tumbado (see trail)"],
+ wx:"12–17° · ridge 3–6°, fierce wind",
+ wear:["Fleece","Boots + merino socks, poles, sun hat"],
+ pack:["Shell (mandatory), down","Beanie, thermal gloves, rain pants","2.5L water (none on ridge), lunch, headlamp"],
+ tips:["Many places closed: use food from 31 Dec"]},
+{n:17,date:"2027-01-02",dow:"Sat",loc:"El Calafate",t:"Free morning → bus 11:30",diff:1,stats:"4km · 1–2h",
+ tr:"🚌 11:30 – 14:10 · #BW5562432",hotel:"El Calafate Airbnb (Freile 1643)",link:"https://www.airbnb.co.uk/rooms/1328559685294774985?unique_share_id=df8db871-e487-4bed-aa53-1433051e1358&viralityEntryPoint=1&s=76&source_impression_id=p3_1790902002_P3-cUT9Wy_wOg7LM",
+ notes:["Calafate: Laguna Nimez (flamingos); optional kayaking"],
+ wx:"20–23° / 7–9°. Sunny, breezy",
+ wear:["Yan Shell or light fleece","Trail runners or sneakers, sun hat"],
+ pack:["Shell, SPF 50, sunglasses","Camera with zoom","Bus ticket, bottle, snacks"],
+ tips:["At terminal 20 min early","Reconfirm Perito Moreno pick-up","Buy snacks and cash for tomorrow"]},
+{n:18,date:"2027-01-03",dow:"Sun",loc:"El Calafate",t:"Perito Moreno · catwalks + boat",diff:1,stats:"4–6km · 3–4h",
+ tr:"🚐 Excursion 9am – 4pm · ~1h20 each way",hotel:"El Calafate Airbnb (Freile 1643)",
+ notes:["Weather-independent. Gate: Portal Río Mitre"],
+ wx:"14–19°. Windy, chilly near the ice",
+ wear:["Fleece + down (on the boat)","Boots, buff"],
+ pack:["Shell (spray)","Beanie, gloves, polarized sunglasses, SPF 50","Dry bag, towel for lens","Passport/ID, park ticket, snacks"],
+ tips:["Keep camera battery warm"]},
+{n:19,date:"2027-01-04",dow:"Mon",loc:"Buenos Aires",t:"Fly to BA · Recoleta, Palermo",diff:0,
+ tr:"✈️ FTE → AEP · 09:25 → 12:25 · 15 kg",hotel:"Recoleta Airbnb",
+ notes:["PM: Recoleta, Floralis, Palermo Soho"],
+ wx:"29–32° / 20–23°. Humid, storms possible",
+ wear:["Sandals or sneakers (boots on plane if near 15 kg)","Sun hat, sunglasses"],
+ pack:["Compact umbrella or shell","SPF 50, zipped crossbody bag","Plug adapter (Type C/I)"],
+ tips:["Weigh suitcase (15 kg limit); poles in checked bag","Uber or official taxi from AEP","Confirm Airbnb check-in"]},
+{n:20,date:"2027-01-05",dow:"Tue",loc:"Buenos Aires",t:"Old BA · asado · tango",diff:0,
+ hotel:"Recoleta Airbnb",
+ notes:["Plaza de Mayo, Casa Rosada, San Telmo, La Boca","!La Boca: daylight + main strip only","Online check-in"],
+ wx:"29–32° day · ~22° night",
+ wear:["Day: sun hat, walking shoes or sandals","Evening: smart casual, dressier shoes"],
+ pack:["SPF 50, 1L water","Light layer for AC","Zipped pouch, small ARS"],
+ tips:["Book asado + tango ahead (dinner 21:00+)","Carry passport copy; watch pickpockets","Uber to and from La Boca"]},
+{n:21,date:"2027-01-06",dow:"Wed",loc:"Departure",t:"Tigre Delta → EZE → Bangkok",diff:0,
+ tr:"🚐 → EZE · ✈️ TK16 + TK68",
+ notes:["Free AM: Tigre Delta (back by ~15:00)"],
+ wx:"28–32°, storms possible · cabin ~20°",
+ wear:["Compression socks","Slip-on shoes"],
+ pack:["Fleece (cold cabin)","Neck pillow, eye mask, earplugs, meds","Passports, power bank"],
+ tips:["Pre-book a van: 3 people + 3 suitcases, pick-up ~17:30","Online check-in early; liquids under 100 ml","Check Airbnb checkout; store bags"]}
+];
+
+/* booking times to catch, highlighted at the top of each day */
+var GO={
+ 1:["✈️ TK65 + TK215 · BKK 10:20 → IST 16:45 · IST 20:35 → SCL 10:00 +1"],
+ 2:["🚐 Hotel shuttle 11:15 (3rd floor, exit 3)"],
+ 3:["🚌 GetYourGuide tour starts 7:30 AM (~10h)"],
+ 4:["✈️ LA 253 · 10:15 → 13:32 (23 kg)","🚗 Car pick-up 14:00 · PNT airport"],
+ 8:["⛴️ Pudeto → Paine Grande 08:00","⛴️ Last boat back 18:40"],
+ 9:["⛴️ Grey Glacier boat 15:00"],
+ 10:["🚗 Car drop-off by 19:00 · PNT airport"],
+ 11:["🚌 PN → Calafate 07:00","🚌 Calafate → Chaltén 15:00"],
+ 17:["🚌 Bus 11:30 → 14:10 (#BW5562432)"],
+ 18:["🚐 Pick-up 9:00 AM · back ~16:00"],
+ 19:["✈️ FTE → AEP 09:25 → 12:25 (15 kg)"],
+ 21:["📍 At EZE by 21:00","✈️ TK16 + TK68 · lands BKK 15:05, Fri 8 Jan"]
+};
+/* hotels where you can wash clothes */
+var WASH={8:"Can wash clothes",11:"Can wash clothes (or handwash)",14:"Can wash clothes",17:"Can wash clothes"};
+/* trail details: from → to, legs, conditions */
+var TRAIL={
+ 5:{route:"Río Serrano → Mirador Cuernos (out-and-back)",stats:"6.4 km · 1.5–2h · +100–150 m",legs:["Alt: Mirador Dorotea, 5 km · 2–3h"],cond:"Short and easy. Wind-exposed."},
+ 6:{route:"Welcome Center (Las Torres) → Mirador Base Las Torres (out-and-back)",stats:"18–22 km · 8–10h · ~800 m up",legs:["Welcome Center → Refugio Chileno · 4–5 km · ~2h","Chileno → Guardería Torres · 3–4 km · 1–1.5h","Guardería → mirador · 1–1.5 km · 45–60 min","Descent · 3.5–4.5h"],cond:"Hard. Last stretch is a steep, loose boulder scramble (~200 m). Ranger cut-off: start early. Gusts 60–100 km/h near the top. Trail closes in very high wind."},
+ 7:{route:"Salto Grande → Mirador Cuernos",stats:"6 km · 2h",cond:"Flat and easy, but very exposed. Strong gusts: hold the railing at the waterfall."},
+ 8:{route:"Paine Grande → Campamento Italiano → Mirador Francés → Mirador Británico",stats:"17 km · 7–8h",legs:["Paine Grande → Italiano · 7.6 km · 2.5h","Italiano → Mirador Francés · 1–1.5h","Francés → Mirador Británico · 1–1.5h"],cond:"Moderate. Lake-shore trail, then a suspension bridge and a steep climb through forest, then boulders and moraine. Rocky and technical: poles help. Catch the last boat back."},
+ 9:{route:"Option: Guardería Grey → Mirador Grey (out-and-back)",stats:"11–12 km · 3–4h",legs:["Long option: catamaran to Paine Grande → Grey viewpoint · ~22 km · 7–8h"],cond:"Easy to moderate. Register at Guardería Grey before 11:00. Trails close to new uphill hikers at 15:00–16:00."},
+ 12:{route:"El Chaltén → Laguna Capri",stats:"8 km · 3–4h · ~250 m up",cond:"Easy, starts in town. Fitz Roy view may be in cloud. Breezy."},
+ 13:{route:"El Chaltén → Laguna Torre (out-and-back)",stats:"18 km · 6h · ~250 m up",cond:"Moderate. Long but almost flat (~9 km each way). Icy wind off the glacier at the lake. Stay off iceberg edges."},
+ 14:{route:"El Chaltén → Laguna de los Tres (Fitz Roy)",stats:"21 km · 8–9h · ~800 m up",legs:["Town → base of the climb · ~9 km · gentle","Final 1 km · +400 m · steep"],cond:"Hard. Final 1 km is steep with loose stones. The descent is hard on knees: use poles. Sub-zero windchill at the top. Go only if the forecast is clear."},
+ 16:{route:"Option: El Chaltén → Loma del Pliegue Tumbado",stats:"20 km · 7h · ~1,100 m up",cond:"Moderate, long. Exposed ridge, no water on the way. Views of Fitz Roy and Cerro Torre. Start by 07:30."},
+ 17:{route:"El Chaltén → Chorrillo del Salto (out-and-back)",stats:"4 km · 1–2h",cond:"Easy morning walk before the 11:30 bus."},
+ 18:{route:"Perito Moreno catwalks (boat safari after)",stats:"4–6 km · 3–4h",cond:"Easy wooden catwalks. They can close in very high wind. Boat part is weather-independent."}
+};
+/* extra trail detail: highlights + trail tips */
+var TRAIL_MORE={
+ 5:{see:"Mirador Cuernos looks over a turquoise lake to the dark and light banded Cuernos del Paine. Dorotea has fjord and town views.",tips:["Optional on arrival day: only if you feel okay after the drive"]},
+ 6:{see:"Three granite towers rising above a lake at the end of the trail. Total climb ~740–1,040 m.",tips:["Be at the trailhead before 08:00: rangers set a latest start time","Set a turnaround time: 13:00 at the lake","Boulder section: go slowly, use your hands, keep 3 points of contact on wet rock","Fill bottles at streams (follow ranger advice), take rubbish out, keep to the marked path","Wind: hold hats and phones, stay away from edges","Bring lunch, 2L water, poles and a warm layer for the top"]},
+ 7:{see:"Waterfall between lakes Nordenskjöld and Pehoé, then Mirador Cuernos over the turquoise lake. Good recovery day after the Towers.",tips:["Hold the railing at the waterfall: gusts can knock you off balance","Hold hats and phones"]},
+ 8:{see:"Hanging French Glacier (you often hear ice break off), rock walls and Cuernos views. Británico is a 360° amphitheater of granite peaks. Total climb ~600–700 m.",tips:["30 min catamaran across Lago Pehoé. Be at Pudeto ~07:30 for the 08:00 boat","Turn around ~14:00 at Mirador Francés to make the 17:00 or 18:40 boat","Missing the last boat means a long wait or a hotel stay","Keep boat tickets saved offline. Sailings can be cancelled in high wind"]},
+ 9:{see:"Grey Glacier front and Lago Grey from Mirador Grey.",tips:["Short: drive to the Grey sector, register at Guardería Grey, hike through forest and along the ridge","Long: morning catamaran to Paine Grande, W route north to the Grey viewpoint, back in time for the boat","Register at Guardería Grey before 11:00. Trails close to new uphill hikers 15:00–16:00"]},
+ 12:{see:"Small lake with the classic Fitz Roy view. A good first walk to get used to the area.",tips:["Register at the visitor centre; ask for the forecast and trail conditions to plan Torre vs Fitz Roy","Stay on marked trails and take rubbish out. Streams are usually safe to drink; follow ranger advice"]},
+ 13:{see:"Cerro Torre and its glacier across the lake, with small icebergs near the shore. Cerro Torre is often in cloud.",tips:["~9 km each way through forest and open valley","Check the forecast the night before and do Fitz Roy on the clearer of the two days","Start ~08:00. The lake is exposed and cold when you stop: add a layer","Stay behind markers. Never walk on or near iceberg edges","Pack 2L water and enough lunch"]},
+ 14:{see:"Turquoise lake directly below the Fitz Roy peaks. About 9 km gentle trail, then 400 m of steep climb.",tips:["Start ~07:00. Turn around ~13:00 at the lake. Be back by early evening","Final 1 km: go slowly with short breaks. Loose stones are slippery, especially going down","Use poles on the descent to protect your knees","Only go if the forecast is clear, otherwise use 31 Dec or 1 Jan","Prepare lunch and clothes the night before. Tell your host your plan"]},
+ 16:{see:"The only viewpoint with both Fitz Roy and Cerro Torre in view.",tips:["Start by 07:30 and set a turnaround time","Take extra layers for the wind at the top and 2–2.5L water","Only attempt it if your legs feel good: skipping is fine"]},
+ 17:{see:"Small waterfall, about 4 km round trip from town.",tips:["Keep it short: be at the bus terminal 20 min early for the 11:30 bus"]},
+ 18:{see:"Glacier ~5 km wide and 60–70 m high at the face. Ice often calves into the lake. The boat gets close to the ice wall.",tips:["Gate: Portal Río Mitre","Chilly downdrafts from the ice wall: keep layers on","Check whether the Flexipass covers this gate; if not, carry pesos or a card"]}
+};
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var DIFF=[["","var(--none)"],["Easy","var(--easy)"],["Moderate","var(--mod)"],["Hard","var(--hard)"]];
+var chipMap=[["All",null],["Santiago","Santiago"],["Natales","Puerto Natales"],["Paine","Torres del Paine"],["Chaltén","El Chaltén"],["Calafate","El Calafate"],["BA","Buenos Aires"]];
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function pd(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function li(s){return s.charAt(0)==="!"?'<li class="alert">'+esc(s.slice(1))+'</li>':'<li>'+esc(s)+'</li>'}
+
+var today=new Date();today.setHours(0,0,0,0);
+var nextIdx=-1;
+for(var i=0;i<D.length;i++){if(pd(D[i].date)>=today){nextIdx=i;break}}
+
+var html="",lastLoc=null;
+D.forEach(function(d,i){
+  var dt=pd(d.date);
+  if(d.loc!==lastLoc){
+    var cnt=D.filter(function(x){return x.loc===d.loc}).length;
+    html+='<div class="place" data-place="'+d.loc+'">'+d.loc+' <span>'+cnt+(cnt>1?" days":" day")+'</span></div>';
+    lastLoc=d.loc;
+  }
+  var df=DIFF[d.diff],meta="";
+  if(d.diff){meta+='<span><i class="dot" style="background:'+df[1]+'"></i>'+df[0]+'</span>'}
+  if(d.stats){meta+='<span>'+esc(d.stats)+'</span>'}
+  var go=GO[d.n],body="";
+  if(go){body+='<div class="go">'+go.map(function(g){return '<div>'+esc(g).replace(/(\d{1,2}:\d{2}(?: ?[AP]M)?)/g,'<span class="t">$1</span>')+'</div>'}).join("")+'</div>'}
+  if(d.hotel){body+='<div class="line"><span class="k">🏨 Stay</span><div>'+esc(d.hotel)+(WASH[d.n]?' · 🧺 '+WASH[d.n]:'')+(d.link?' · <a href="'+d.link+'" target="_blank" rel="noopener">link</a>':'')+'</div></div>'}
+  body+='<div class="line wx"><span class="k">🌡️ Weather</span><div>'+esc(d.wx)+'</div></div>';
+  body+='<div class="line"><span class="k">👕 Wear</span><div>'+d.wear.map(esc).join(" · ")+'</div></div>';
+  body+='<div class="line"><span class="k">🎒 Daypack</span><div>'+d.pack.map(esc).join(" · ")+'</div></div>';
+  var T=TRAIL[d.n],M=TRAIL_MORE[d.n]||{};
+  if(T){body+='<div class="trail"><div class="th">🥾 Trail</div><div class="tr">'+esc(T.route)+'</div><div class="ts">'+esc(T.stats)+'</div>'+(T.legs?'<ul>'+T.legs.map(function(s){return '<li>'+esc(s)+'</li>'}).join("")+'</ul>':'')+(M.see?'<div class="tc"><b>Highlights:</b> '+esc(M.see)+'</div>':'')+'<div class="tc"><b>Conditions:</b> '+esc(T.cond)+'</div>'+(M.tips?'<div class="tc"><b>Trail tips</b></div><ul>'+M.tips.map(function(s){return '<li>'+esc(s)+'</li>'}).join("")+'</ul>':'')+'</div>'}
+  var all=(!go&&d.tr?[d.tr]:[]).concat(d.notes,d.tips);
+  all=all.filter(function(s){return s.charAt(0)==="!"}).concat(all.filter(function(s){return s.charAt(0)!=="!"}));
+  if(all.length){body+='<ul class="tips">'+all.map(li).join("")+'</ul>'}
+  var isNext=(i===nextIdx);
+  html+='<details class="card'+(isNext?" next":"")+'" id="d'+d.n+'"><summary>'+
+    '<div class="date"><div class="dn">D'+d.n+'</div><div class="dd">'+dt.getDate()+'</div><div class="dm">'+MON[dt.getMonth()]+" · "+d.dow+'</div></div>'+
+    '<div class="main"><div class="title">'+esc(d.t)+(isNext?'<span class="tag">Next</span>':'')+'</div><div class="meta">'+meta+'</div></div>'+
+    '<span class="chev">▶</span></summary><div class="body">'+body+'</div></details>';
+});
+document.getElementById("days").innerHTML=html;
+
+var chipsEl=document.getElementById("chips");
+chipMap.forEach(function(c,i){
+  var b=document.createElement("button");b.type="button";b.className="chip"+(i===0?" on":"");b.textContent=c[0];
+  b.onclick=function(){
+    document.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+    if(!c[1]){window.scrollTo({top:0,behavior:"smooth"});return}
+    var first=document.querySelector('.place[data-place="'+c[1]+'"]');
+    if(first){first.scrollIntoView({behavior:"smooth",block:"start"})}
+  };
+  chipsEl.appendChild(b);
+});
+
+var allOpen=false,tb=document.getElementById("toggleAll");
+tb.onclick=function(){
+  allOpen=!allOpen;
+  document.querySelectorAll(".card").forEach(function(c){c.open=allOpen});
+  tb.textContent=allOpen?"Collapse all":"Expand all";
+};
+
+(function(){
+  if(nextIdx>=0){
+    var diff=Math.round((pd(D[nextIdx].date)-today)/86400000);
+    var el=document.getElementById("d"+D[nextIdx].n);
+    if(el&&diff<=0){el.open=true;setTimeout(function(){el.scrollIntoView({block:"start"})},50)}
+  }
+})();
+</script>
+</body>
+</html>
